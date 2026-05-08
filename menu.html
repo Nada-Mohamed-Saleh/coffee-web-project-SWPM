@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coffee Shop Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  color:white;
+  background:#0f0f0f;
+  position:relative;
+  min-height:100vh;
+}
+
+/* BACKGROUND IMAGE */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+
+  background-image:url("menu.jpg"); /* change this */
+
+  background-size:cover;
+  background-position:center;
+  opacity:0.35;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:rgba(0,0,0,0.35);
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:30px;
+}
+
+header h1{
+  color:#c49a6c;
+  font-size:40px;
+}
+
+/* MENU GRID */
+.menu-container{
+  width:90%;
+  margin:auto;
+
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+
+  padding-bottom:120px;
+}
+
+/* SECTION */
+.section{
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:15px;
+}
+
+.section h2{
+  color:#c49a6c;
+  margin-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+  padding-bottom:5px;
+}
+
+/* ITEM */
+.item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:5px 0;
+}
+
+.item label{
+  cursor:pointer;
+}
+
+.item input{
+  margin-right:8px;
+  transform:scale(1.1);
+}
+
+/* BUTTON */
+.btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+
+  padding:12px 25px;
+  background:#c49a6c;
+  border:none;
+  border-radius:30px;
+
+  color:white;
+  cursor:pointer;
+}
+
+.btn:hover{
+  background:#a87b4f;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .menu-container{
+    grid-template-columns:1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Coffee Shop Menu ☕</h1>
+  <p>Select your favorite items</p>
+</header>
+
+<div class="menu-container">
+
+  <!-- HOT COFFEE -->
+  <div class="section">
+    <h2>Hot Coffee</h2>
+
+    <div class="item"><label><input type="checkbox" value="Espresso - 75">Espresso</label><span>75</span></div>
+    <div class="item"><label><input type="checkbox" value="Double Espresso - 85">Double Espresso</label><span>85</span></div>
+    <div class="item"><label><input type="checkbox" value="Americano - 90">Americano</label><span>90</span></div>
+    <div class="item"><label><input type="checkbox" value="Latte - 110">Latte</label><span>110</span></div>
+    <div class="item"><label><input type="checkbox" value="Cappuccino - 105">Cappuccino</label><span>105</span></div>
+    <div class="item"><label><input type="checkbox" value="Mocha - 120">Mocha</label><span>120</span></div>
+    <div class="item"><label><input type="checkbox" value="Macchiato - 100">Macchiato</label><span>100</span></div>
+    <div class="item"><label><input type="checkbox" value="Flat White - 120">Flat White</label><span>120</span></div>
+    <div class="item"><label><input type="checkbox" value="Turkish Coffee - 85">Turkish Coffee</label><span>85</span></div>
+    <div class="item"><label><input type="checkbox" value="Caramel Latte - 125">Caramel Latte</label><span>125</span></div>
+    <div class="item"><label><input type="checkbox" value="Vanilla Latte - 125">Vanilla Latte</label><span>125</span></div>
+    <div class="item"><label><input type="checkbox" value="Hazelnut Latte - 130">Hazelnut Latte</label><span>130</span></div>
+
+  </div>
+
+  <!-- ICED COFFEE -->
+  <div class="section">
+    <h2>Iced Coffee</h2>
+
+    <div class="item"><label><input type="checkbox" value="Iced Latte - 120">Iced Latte</label><span>120</span></div>
+    <div class="item"><label><input type="checkbox" value="Iced Americano - 100">Iced Americano</label><span>100</span></div>
+    <div class="item"><label><input type="checkbox" value="Iced Mocha - 135">Iced Mocha</label><span>135</span></div>
+    <div class="item"><label><input type="checkbox" value="Cold Brew - 115">Cold Brew</label><span>115</span></div>
+    <div class="item"><label><input type="checkbox" value="Caramel Iced Coffee - 140">Caramel Iced Coffee</label><span>140</span></div>
+    <div class="item"><label><input type="checkbox" value="Iced Vanilla Latte - 135">Iced Vanilla Latte</label><span>135</span></div>
+    <div class="item"><label><input type="checkbox" value="Iced Hazelnut Latte - 140">Iced Hazelnut Latte</label><span>140</span></div>
+    <div class="item"><label><input type="checkbox" value="Espresso Tonic - 125">Espresso Tonic</label><span>125</span></div>
+    <div class="item"><label><input type="checkbox" value="Affogato Coffee - 145">Affogato Coffee</label><span>145</span></div>
+
+  </div>
+
+  <!-- HOT DRINKS -->
+  <div class="section">
+    <h2>Hot Drinks</h2>
+
+    <div class="item"><label><input type="checkbox" value="Black Tea - 65">Black Tea</label><span>65</span></div>
+    <div class="item"><label><input type="checkbox" value="Green Tea - 65">Green Tea</label><span>65</span></div>
+    <div class="item"><label><input type="checkbox" value="Mint Tea - 70">Mint Tea</label><span>70</span></div>
+    <div class="item"><label><input type="checkbox" value="Chamomile Tea - 75">Chamomile Tea</label><span>75</span></div>
+    <div class="item"><label><input type="checkbox" value="Hot Chocolate - 120">Hot Chocolate</label><span>120</span></div>
+    <div class="item"><label><input type="checkbox" value="White Hot Chocolate - 130">White Hot Chocolate</label><span>130</span></div>
+    <div class="item"><label><input type="checkbox" value="Chai Latte - 125">Chai Latte</label><span>125</span></div>
+    <div class="item"><label><input type="checkbox" value="Ginger Tea - 80">Ginger Tea</label><span>80</span></div>
+
+  </div>
+
+  <!-- JUICES -->
+  <div class="section">
+    <h2>Fresh Juices</h2>
+
+    <div class="item"><label><input type="checkbox" value="Orange Juice - 95">Orange Juice</label><span>95</span></div>
+    <div class="item"><label><input type="checkbox" value="Mango Juice - 110">Mango Juice</label><span>110</span></div>
+    <div class="item"><label><input type="checkbox" value="Strawberry Juice - 115">Strawberry Juice</label><span>115</span></div>
+    <div class="item"><label><input type="checkbox" value="Apple Juice - 100">Apple Juice</label><span>100</span></div>
+    <div class="item"><label><input type="checkbox" value="Watermelon Juice - 90">Watermelon Juice</label><span>90</span></div>
+    <div class="item"><label><input type="checkbox" value="Pineapple Juice - 120">Pineapple Juice</label><span>120</span></div>
+    <div class="item"><label><input type="checkbox" value="Pomegranate Juice - 130">Pomegranate Juice</label><span>130</span></div>
+    <div class="item"><label><input type="checkbox" value="Kiwi Juice - 135">Kiwi Juice</label><span>135</span></div>
+    <div class="item"><label><input type="checkbox" value="Mixed Fruit Juice - 140">Mixed Fruit Juice</label><span>140</span></div>
+    <div class="item"><label><input type="checkbox" value="Lemon Mint Juice - 95">Lemon Mint Juice</label><span>95</span></div>
+
+  </div>
+
+  <!-- DESSERTS -->
+  <div class="section">
+    <h2>Desserts</h2>
+
+    <div class="item"><label><input type="checkbox" value="Chocolate Cake - 160">Chocolate Cake</label><span>160</span></div>
+    <div class="item"><label><input type="checkbox" value="Cheesecake - 170">Cheesecake</label><span>170</span></div>
+    <div class="item"><label><input type="checkbox" value="Brownie - 130">Brownie</label><span>130</span></div>
+    <div class="item"><label><input type="checkbox" value="Cupcake - 95">Cupcake</label><span>95</span></div>
+    <div class="item"><label><input type="checkbox" value="Waffle - 140">Waffle</label><span>140</span></div>
+    <div class="item"><label><input type="checkbox" value="Ice Cream - 90">Ice Cream</label><span>90</span></div>
+    <div class="item"><label><input type="checkbox" value="Nutella Waffle - 160">Nutella Waffle</label><span>160</span></div>
+    <div class="item"><label><input type="checkbox" value="Lotus Cheesecake - 180">Lotus Cheesecake</label><span>180</span></div>
+    <div class="item"><label><input type="checkbox" value="Tiramisu - 200">Tiramisu</label><span>200</span></div>
+
+  </div>
+
+</div>
+
+<button class="btn" onclick="goToReceipt()">Continue →</button>
+
+<script>
+
+function goToReceipt(){
+
+  let selected = [];
+  let total = 0;
+
+  document.querySelectorAll("input[type=checkbox]:checked").forEach(el=>{
+    let [name, price] = el.value.split("-");
+    selected.push(el.value);
+    total += parseInt(price);
+  });
+
+  localStorage.setItem("items", JSON.stringify(selected));
+  localStorage.setItem("total", total);
+
+  window.location.href = "receipt.html";
+}
+
+</script>
+
+</body>
+</html>

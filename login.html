@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coffee Shop Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background-image:url("background.jpg");
+  background-size:cover;
+  background-position:center;
+}
+
+/* dark overlay */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+}
+
+
+.container{
+  position:relative;
+  z-index:1;
+
+  width:420px;
+  padding:30px;
+
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(15px);
+
+  border-radius:20px;
+  color:white;
+
+  animation: fadeUp 1s ease;
+}
+
+.container h1{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+/* inputs */
+.input-box{
+  margin-bottom:15px;
+}
+
+.input-box input{
+  width:100%;
+  padding:12px;
+
+  border:none;
+  outline:none;
+
+  border-radius:10px;
+
+  background:rgba(255,255,255,0.15);
+  color:white;
+}
+
+input::placeholder{
+  color:#eee;
+}
+
+/* PHONE BOX */
+.phone-box{
+  display:flex;
+  align-items:center;
+
+  background:rgba(255,255,255,0.15);
+  border-radius:10px;
+
+  overflow:hidden;
+}
+
+.phone-box .prefix{
+  padding:12px 10px;
+  background:rgba(0,0,0,0.25);
+
+  color:white;
+  font-weight:600;
+}
+
+.phone-box input{
+  flex:1;
+  border:none;
+  outline:none;
+
+  padding:12px;
+  background:transparent;
+  color:white;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:12px;
+
+  border:none;
+  border-radius:30px;
+
+  background:#c49a6c;
+  color:white;
+
+  font-size:16px;
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background:#a87b4f;
+}
+
+/* ERROR */
+.error{
+  color:#ff6b6b;
+  font-size:13px;
+  margin-top:5px;
+}
+
+/* animation */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Login ☕</h1>
+
+  <form id="loginForm">
+
+    <!-- NAME -->
+    <div class="input-box">
+      <input type="text" id="name" placeholder="Full Name">
+      <div class="error" id="nameError"></div>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="input-box">
+      <input type="email" id="email" placeholder="Email">
+      <div class="error" id="emailError"></div>
+    </div>
+
+    <!-- ADDRESS -->
+    <div class="input-box">
+      <input type="text" id="address" placeholder="Address">
+      <div class="error" id="addressError"></div>
+    </div>
+
+    <!-- PHONE -->
+    <div class="input-box">
+
+      <div class="phone-box">
+        <span class="prefix">+20</span>
+        <input type="text" id="phone" placeholder="10XXXXXXXX">
+      </div>
+
+      <div class="error" id="phoneError"></div>
+    </div>
+
+    <button type="submit">Go To Menu>> </button>
+
+  </form>
+
+</div>
+
+<script>
+
+/* ================= VALIDATION ================= */
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let valid = true;
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let address = document.getElementById("address").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+
+  // reset errors
+  document.querySelectorAll(".error").forEach(el => el.innerText = "");
+
+  // NAME
+  if(name.length < 3){
+    document.getElementById("nameError").innerText =
+    "Name must be at least 3 characters";
+    valid = false;
+  }
+
+  // EMAIL
+  let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if(!emailPattern.test(email)){
+    document.getElementById("emailError").innerText =
+    "Enter valid email";
+    valid = false;
+  }
+
+  // ADDRESS
+  if(address.length < 5){
+    document.getElementById("addressError").innerText =
+    "Enter valid address";
+    valid = false;
+  }
+
+  // PHONE (Egypt without +20)
+  let phonePattern = /^(10|11|12|15)[0-9]{8}$/;
+  if(!phonePattern.test(phone)){
+    document.getElementById("phoneError").innerText =
+    "Enter valid Egyptian number (10,11,12,15...)";
+    valid = false;
+  }
+
+  // SUCCESS
+  if(valid){
+    alert("Welcome to Coffee Shop ☕");
+    window.location.href = "menu.html";
+  }
+
+});
+
+</script>
+
+</body>
+</html>

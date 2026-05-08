@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coffee Shop</title>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+/* ================= BACKGROUND ================= */
+body{
+  height:100vh;
+  overflow:hidden;
+}
+
+/* background image layer */
+.bg{
+  position:fixed;
+  inset:0;
+
+  background-image:url("background.jpg");
+  background-size:cover;
+  background-position:center;
+
+  z-index:-2;
+}
+
+/* dark overlay */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  z-index:-1;
+}
+
+/* ================= CONTENT ================= */
+.content{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+
+  color:white;
+
+  animation: fadeUp 1.2s ease;
+}
+
+/* card */
+.card{
+  max-width:750px;
+  padding:40px;
+
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+
+  border-radius:20px;
+}
+
+/* title */
+.card h1{
+  font-size:55px;
+  margin-bottom:20px;
+
+  text-shadow:0 5px 20px rgba(0,0,0,0.8);
+}
+
+/* paragraph */
+.card p{
+  font-size:18px;
+  line-height:1.8;
+  opacity:0.9;
+
+  margin-bottom:30px;
+}
+
+/* button */
+.btn{
+  display:inline-block;
+
+  padding:12px 30px;
+  border-radius:30px;
+
+  background:#c49a6c;
+  color:white;
+
+  text-decoration:none;
+
+  transition:0.3s ease;
+}
+
+/* hover */
+.btn:hover{
+  transform:scale(1.1);
+  background:#a87b4f;
+}
+
+/* animation */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <div class="card">
+
+    <h1>Welcome to Coffee Shop ☕</h1>
+
+    <p>
+      Step into a warm and cozy coffee experience where every cup is crafted with passion.<br>
+      Enjoy freshly brewed coffee, delicious desserts, and a relaxing atmosphere designed just for you.<br>
+      Whether you're here to study, work, or relax — we’ve got the perfect vibe waiting for you.
+    </p>
+
+    <a href="login.html" class="btn">Continue→</a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

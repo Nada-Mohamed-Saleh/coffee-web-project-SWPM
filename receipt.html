@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Receipt</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+/* 🟤 WARM BACKGROUND */
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background: linear-gradient(135deg, #d9c3a5, #b89b78);
+  color:#2f241c;
+
+  opacity:0;
+  animation: pageIn 0.6s ease forwards;
+}
+
+@keyframes pageIn{
+  to{ opacity:1; }
+}
+
+/* 🧾 CARD */
+.receipt{
+  width:360px;
+
+  background:#fffaf3;
+  padding:25px;
+  border-radius:18px;
+
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+
+  text-align:center;
+
+  animation: floatIn 0.7s ease forwards;
+  opacity:0;
+  transform:translateY(15px);
+}
+
+@keyframes floatIn{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* TITLE */
+.receipt h1{
+  color:#8b5e3c;
+  margin-bottom:10px;
+}
+
+/* LIST */
+#list{
+  text-align:left;
+  margin:15px 0;
+}
+
+#list p{
+  padding:6px 0;
+  border-bottom:1px dashed #d6c3a5;
+
+  opacity:0;
+  transform:translateX(-8px);
+  animation:itemFade 0.4s ease forwards;
+}
+
+#list p:nth-child(1){animation-delay:0.1s;}
+#list p:nth-child(2){animation-delay:0.2s;}
+#list p:nth-child(3){animation-delay:0.3s;}
+#list p:nth-child(4){animation-delay:0.4s;}
+#list p:nth-child(5){animation-delay:0.5s;}
+#list p:nth-child(6){animation-delay:0.6s;}
+
+@keyframes itemFade{
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+/* TOTAL */
+#total{
+  margin-top:15px;
+  font-size:18px;
+  font-weight:bold;
+  color:#5a3e2b;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:20px;
+  padding:10px 20px;
+
+  background:#c49a6c;
+  border:none;
+  color:white;
+
+  border-radius:25px;
+  cursor:pointer;
+  width:100%;
+
+  transition:0.3s ease;
+}
+
+.btn:hover{
+  background:#a87b4f;
+  transform:scale(1.03);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+  <h1>🧾 Receipt</h1>
+
+  <p>Thank you for your order ☕</p>
+
+  <div id="list"></div>
+
+  <h2 id="total"></h2>
+
+  <button class="btn" onclick="goToConfirmation()">
+    Confirm Order →
+  </button>
+
+</div>
+
+<script>
+
+/* GET DATA FROM MENU */
+let items = JSON.parse(localStorage.getItem("items")) || [];
+let total = parseInt(localStorage.getItem("total")) || 0;
+
+/* DISPLAY ITEMS */
+let list = document.getElementById("list");
+
+if(items.length === 0){
+  list.innerHTML = "<p>No items selected</p>";
+}else{
+  list.innerHTML = items.map(i => `<p>${i}</p>`).join("");
+}
+
+/* DISPLAY TOTAL */
+document.getElementById("total").innerText = "Total: " + total + " EGP";
+
+/* TRANSITION TO CONFIRMATION */
+function goToConfirmation(){
+
+  document.body.style.transition = "opacity 0.5s ease";
+  document.body.style.opacity = "0";
+
+  setTimeout(() => {
+    window.location.href = "order-confirmation.html";
+  }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
