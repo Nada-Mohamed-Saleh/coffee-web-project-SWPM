@@ -1,0 +1,10 @@
+{
+    "name": "coffee-web-project-SWPM",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "Coffe shop website CI/CD project",
+    "scripts": {
+        "test": "node --test",
+        "build": "node build.mjs"
+    }
+}
