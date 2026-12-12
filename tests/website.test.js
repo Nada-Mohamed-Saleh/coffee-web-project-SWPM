@@ -41,7 +41,7 @@ test('every HTML page has basic document structure', async () => {
 });
 
 test('local image references point to existing files', async () => {
-  const imagePattern = /(?:src|href)=["']([^"']+\.(?:jpg|jpeg|png|gif|svg|webp|ico))["']/gi;
+  const imagePattern = 
 
   for (const page of requiredPages) {
     const html = await readFile(path.join(root, page), 'utf8');
